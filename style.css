@@ -62,7 +62,7 @@ header{
 
 header img{
 border: 4px solid var(--white);
-border-radius: 30px;
+border-radius: 20px;
 width: 200px;
 height: 250px;
 display: block;
@@ -81,10 +81,10 @@ border-radius: 0 0 10px 10px;
 
 nav ul{
 display: flex;
-justify-content: space-between;
 justify-content: center;
 gap: 30px;
 list-style: none;
+flex-wrap: wrap;
 }
 
 
@@ -120,7 +120,96 @@ li:not(nav li){
 }
 
 
-li:not(nav li)::marker{
+li:not(nav li):not(#contacts li)::marker{
     content: "●";
     color: var(--green-main);}
     
+/* Мои достижения */
+
+.achiev-card{
+  background: var(--light-bg);
+  border: 1px solid var(--light-border);
+  border-radius: 10px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  padding: 8px 16px;
+}
+
+.achiev-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 20px rgba(39, 174, 96, 0.15);}
+
+  .achiev-date{
+    background-color: var(--green-main);
+    color: var(--white);
+    border-radius: 10px;
+    border-bottom: 1px solid var(--dark-text);
+    border-left: 1px solid var(--dark-text);
+    padding: 2px 4px;
+  }
+
+  .achiev-container{
+    display: grid;
+    grid-template-areas: 
+    "card1 card2"
+    "card3 card3";  
+    gap: 20px;                     
+  }
+
+  .achiev-card{
+    border-left: 4px solid var(--green-main);
+  }
+
+  .achiev-card:nth-child(1){
+    grid-area: card1;
+  }
+
+  .achiev-card:nth-child(2){
+    grid-area: card2;
+  }
+
+  .achiev-card:nth-child(3){
+    grid-area: card3;
+  }
+
+  /* Контакты */
+
+  #contacts ul{
+    list-style: none;
+  }
+
+#contacts li {
+  padding: 10px;
+  background: var(--light-bg);
+  border-radius: 10px;
+  border-left: 4px solid var(--green-main);
+  margin-bottom: 10px;
+}
+
+#contacts a {
+  color: var(--green-main);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+#contacts a:hover {
+  text-decoration: underline;
+}
+
+/* Мои фотографии */
+  
+  .photos_scroll{
+     display: flex;
+    overflow: hidden;
+    overflow-x: scroll;
+    scrollbar-width: none;
+    gap: 15px;
+    max-width: 550px;
+  }
+
+  .photos_scroll img{
+    width: 300px;
+    height: 350px;
+    border-radius: 10px;
+  }
+
+  
