@@ -1,5 +1,5 @@
 :root{
-      --green-main: #27ae60;        
+  --green-main: #27ae60;        
   --green-hover: #2ecc71;      
   --dark-text: #2c3e50;         
   --light-bg: #f8f9fa;          
@@ -21,7 +21,6 @@ body{
   background-color:var(--white);  
   color: var(--dark-text);
   padding: 10px 40px;
-overflow: visible;
 }
 
 /* Заголовки */
@@ -105,6 +104,8 @@ nav a:hover{
 section > *:not(h2){
     margin: 10px auto;
     max-width: 1000px;
+    width: 100%;
+    padding: 0 20px;
 }
 
 p{
@@ -116,8 +117,9 @@ li{
 }
 
 li:not(nav li){
-    padding-left: 30px;
+    padding-left: 10px;
 }
+
 
 
 li:not(nav li):not(#contacts li)::marker{
@@ -131,7 +133,9 @@ li:not(nav li):not(#contacts li)::marker{
   border: 1px solid var(--light-border);
   border-radius: 10px;
   transition: transform 0.3s, box-shadow 0.3s;
-  padding: 8px 16px;
+  padding: 8px 16px;border-left: 4px solid var(--green-main);
+    width: auto;
+
 }
 
 .achiev-card:hover {
@@ -153,10 +157,6 @@ li:not(nav li):not(#contacts li)::marker{
     "card1 card2"
     "card3 card3";  
     gap: 20px;                     
-  }
-
-  .achiev-card{
-    border-left: 4px solid var(--green-main);
   }
 
   .achiev-card:nth-child(1){
@@ -212,4 +212,43 @@ li:not(nav li):not(#contacts li)::marker{
     border-radius: 10px;
   }
 
-  
+  /* медиа */
+
+ @media(max-width:840px){
+ nav{
+    position: static;
+   top: auto; 
+  }
+  nav ul{
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    grid-template-rows: 1fr 1fr;
+    gap: 10px;
+  }
+  nav li{
+    display: flex;
+    justify-content: center;
+    margin: 0;
+  }
+  nav a{
+    width: 100%;
+    text-align: center;
+  }
+ }
+
+ @media(max-width:510px){
+  nav ul{
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3,1fr);
+  }
+ }
+
+ @media(max-width:430px){
+  .achiev-container {
+    grid-template-areas: 
+      "card1"
+      "card2"
+      "card3";           
+    grid-template-columns: 1fr;  
+  }
+ }
